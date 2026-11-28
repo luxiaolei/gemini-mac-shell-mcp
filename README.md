@@ -29,7 +29,11 @@ cd gemini-mac-shell-mcp
 
 配置在前缀下的 `etc/xlmini-task-mcp.json`。如只需固定命令，可把 `shell.allowedCommands` 改为具体可执行文件的列表，例如 `["/usr/bin/cksum", "/bin/pwd"]`。默认关闭调用方环境变量覆盖以及独立的文件读写工具。每次执行默认超时为 15 分钟，可显式请求最长 60 分钟。Gemini 或操作系统也可能提前取消调用。命令输出上限为 1 MiB。
 
-例如，在已连接的项目文件夹中，可以让 Gemini “用 `shell.exec` 运行项目的测试命令，传入 `timeoutMs=1800000`，返回退出码和错误输出”。这会给该命令 30 分钟的服务端时限。Mac App 决定何时显示 **Allow**。需要依次运行的相关步骤可以放进一个经过检查的项目脚本，一次调用该脚本。
+例如，把 `shell.exec` 的 `timeoutMs` 设为 `1800000`，会给该命令 30 分钟的服务端时限。使用独立 MCP 客户端时，也要相应延长客户端的请求超时。
+
+在 Gemini Mac App 1.150.3.1601 的原生 Task 中，`/bin/sleep 125` 返回了 `CLIENT_TIMEOUT`。通过独立 stdio 客户端调用同一服务和命令，耗时约 125 秒，退出码为 0。调大服务端时限无法保证 Gemini 会等到结果。命令有副作用时，遇到客户端超时请先检查执行结果再决定是否重试。
+
+该版本的本地 `shell.exec` 确认框只显示 **Cancel** 和 **Allow**，本机连接器详情也未显示 **Always allow**。要减少连续操作的确认次数，可以把相关步骤写进一个经过检查的项目脚本，再让 Gemini 调用一次。
 
 更新时执行 `git pull --ff-only` 后重新运行 `./install.sh`，再重新连接 Gemini。已有配置会保留。旧安装若需采用新时限，请在配置的 `shell` 对象中设置 `defaultRuntimeMs` 为 `900000`、`maxRuntimeMs` 为 `3600000`。要停用，先在 Gemini 断开连接。要卸载，删除安装前缀下的 `bin/xlmini-task-mcp` 和 `share/xlmini-task-mcp`；配置文件可单独保留。
 
