@@ -1,0 +1,12 @@
+{
+  "shell": {
+    "enabled": true,
+    "allowedCommands": ["*"],
+    "allowEnvironment": false,
+    "defaultRuntimeMs": 900000,
+    "maxRuntimeMs": 3600000,
+    "maxOutputBytes": 1048576
+  },
+  "filesystem": { "read": false, "write": false, "roots": ["/"] },
+  "logLevel": "silent"
+}

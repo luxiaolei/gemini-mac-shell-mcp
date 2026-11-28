@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+bindir=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)
+prefix=${bindir%/bin}
+export PATH="$bindir:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export CHATGPT_MCP_CONFIG="$prefix/etc/xlmini-task-mcp.json"
+export CHATGPT_MCP_TEXT_RESULTS=json
+exec "$bindir/node" "$prefix/share/xlmini-task-mcp/stdio.mjs"
